@@ -1,0 +1,814 @@
+<div class="app">
+
+  <!-- ══════════════════════════ navigation rail ══════════════════════════ -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark"><i data-lucide="box" width="17" height="17" stroke-width="2.2"></i></div>
+      <span class="brand-name">Minro</span>
+      <span class="brand-env">BETA</span>
+    </div>
+
+    <nav class="nav">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+        <div sc-camel-on-click="{{ item.onClick }}" class="{{ item.cls }}">
+          <div class="lead">
+            <i data-lucide="{{ item.icon }}" width="17" height="17" stroke-width="1.9"></i>
+            <span class="nav-label">{{ item.label }}</span>
+          </div>
+          <sc-if value="{{ item.badge }}" hint-placeholder-val="{{ true }}">
+            <span class="badge num">{{ item.badge }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+
+    <div class="rail-head">
+      <span>Saved views</span>
+      <div class="add"><i data-lucide="plus" width="14" height="14" stroke-width="2.4"></i></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1px;">
+      <sc-for list="{{ savedViews }}" as="v" hint-placeholder-count="4">
+        <div class="saved-item">
+          <i data-lucide="hash" width="13" height="13" stroke-width="2.4"></i>{{ v }}
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="rail-user">
+      <div class="avatar">KO</div>
+      <div style="flex:1;min-width:0;">
+        <div class="who">Kada Oussama</div>
+        <div class="org">Minro CS</div>
+      </div>
+      <i data-lucide="chevrons-up-down" width="15" height="15" stroke-width="2"></i>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════ work plane ══════════════════════════ -->
+  <div class="plane">
+
+    <header class="topbar">
+      <div class="product-chip">
+        <span class="dot">P</span>{{ product }}
+        <i data-lucide="chevrons-up-down" width="13" height="13" stroke-width="2.4"></i>
+      </div>
+      <div class="topbar-sep"></div>
+      <div class="search">
+        <i data-lucide="search" width="15" height="15" stroke-width="2.2"></i>
+        Search screens, agents, people…
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="topbar-actions">
+        <div class="icon-btn"><i data-lucide="circle-help" width="17" height="17" stroke-width="2"></i></div>
+        <div sc-camel-on-click="{{ goNotif }}" class="icon-btn">
+          <i data-lucide="bell" width="17" height="17" stroke-width="2"></i>
+          <span class="pip"></span>
+        </div>
+        <div sc-camel-on-click="{{ openCopilot }}" class="btn btn-brand btn-sm">
+          <i data-lucide="sparkles" width="15" height="15" stroke-width="2.2"></i>New agent
+        </div>
+      </div>
+    </header>
+
+    <main class="scroll">
+
+      <!-- ─────────────────────────── home ─────────────────────────── -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div class="page">
+          <div class="page-head rise">
+            <div>
+              <div class="eyebrow" style="margin-bottom:9px;">Product map</div>
+              <h1 class="h1">Every screen, and what it costs you</h1>
+              <p class="sub">Where users go, where they leak out, and what they tell your agents on the way.</p>
+            </div>
+            <div class="page-head-actions">
+              <div sc-camel-on-click="{{ toggleHeat }}" class="{{ heatCls }}">
+                <i data-lucide="flame" width="15" height="15" stroke-width="2.2"></i>Heatmap
+              </div>
+              <div class="seg">
+                <div sc-camel-on-click="{{ setList }}" class="{{ listTabCls }}"><i data-lucide="layout-grid" width="15" height="15" stroke-width="2.2"></i>List</div>
+                <div sc-camel-on-click="{{ setFlow }}" class="{{ flowTabCls }}"><i data-lucide="git-fork" width="15" height="15" stroke-width="2.2"></i>User flow</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-strip rise" style="animation-delay:.05s;">
+            <sc-for list="{{ homeStats }}" as="k" hint-placeholder-count="4">
+              <div class="stat">
+                <div class="stat-icon"><i data-lucide="{{ k.icon }}" width="18" height="18" stroke-width="2"></i></div>
+                <div>
+                  <div class="stat-v num">{{ k.v }}</div>
+                  <div class="stat-l">{{ k.l }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+            <div class="screen-grid">
+              <sc-for list="{{ screens }}" as="s" hint-placeholder-count="8">
+                <div sc-camel-on-click="{{ s.onClick }}" class="screen-card rise" style="{{ s.riseStyle }}">
+                  <div class="thumb">
+                    <div class="thumb-plate">
+                      <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="5"><div style="{{ b.style }}"></div></sc-for>
+                      <div style="{{ s.heatStyle }}"></div>
+                    </div>
+                    <span class="thumb-chip">{{ s.type }}</span>
+                    <span class="thumb-chip right num" style="color:{{ s.dropC }};background:{{ s.dropB }}">{{ s.drop }} drop</span>
+                  </div>
+                  <div class="screen-body">
+                    <div class="screen-name">
+                      {{ s.name }}
+                      <sc-if value="{{ s.agentCount }}" hint-placeholder-val="{{ true }}">
+                        <span class="agents"><i data-lucide="ear" width="13" height="13" stroke-width="2.2"></i>{{ s.agentCount }}</span>
+                      </sc-if>
+                    </div>
+                    <div class="metric-grid">
+                      <div class="metric"><div class="metric-v num">{{ s.hits }}</div><div class="metric-l">Hits · 7d</div></div>
+                      <div class="metric"><div class="metric-v num">{{ s.power }}</div><div class="metric-l">Power users</div></div>
+                      <div class="metric"><div class="metric-v num">{{ s.convos }}</div><div class="metric-l">Conversations</div></div>
+                      <div class="metric"><div class="metric-v num" style="color:{{ s.dropC }}">{{ s.drop }}</div><div class="metric-l">Left after</div></div>
+                    </div>
+                  </div>
+                  <div class="drop-bar" title="{{ s.keep }} continue past this screen"><div style="width:{{ s.keep }};background:{{ s.dropC }}"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+            <div class="flow-wrap rise" style="animation-delay:.08s;">
+              <div class="flow-canvas">
+                <svg width="1040" height="452" style="position:absolute;inset:0;pointer-events:none;overflow:visible;">
+                  <sc-for list="{{ flowEdges }}" as="e" hint-placeholder-count="7">
+                    <path d="M {{ e.x1 }} {{ e.y1 }} C {{ e.cx1 }} {{ e.y1 }}, {{ e.cx2 }} {{ e.y2 }}, {{ e.x2 }} {{ e.y2 }}" fill="none" stroke="{{ e.color }}" stroke-width="2" stroke-opacity="0.5" stroke-linecap="round" stroke-dasharray="{{ e.dash }}"></path>
+                  </sc-for>
+                </svg>
+                <sc-for list="{{ flowEdges }}" as="e" hint-placeholder-count="7">
+                  <div class="num" style="{{ e.labelStyle }}">{{ e.drop }}</div>
+                </sc-for>
+                <sc-for list="{{ flowNodes }}" as="s" hint-placeholder-count="8">
+                  <div sc-camel-on-click="{{ s.onClick }}" style="{{ s.boxStyle }}">
+                    <div class="flow-node">
+                      <div class="flow-thumb">
+                        <div class="flow-thumb-plate">
+                          <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="5"><div style="{{ b.style }}"></div></sc-for>
+                          <div style="{{ s.heatStyle }}"></div>
+                        </div>
+                      </div>
+                      <div class="flow-foot">
+                        <span>{{ s.name }}</span>
+                        <span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:{{ s.dropC }}"></span>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div class="legend">
+                <span class="k">Drop-off after screen</span>
+                <span class="v"><i style="background:#0E9F6E"></i>Healthy</span>
+                <span class="v"><i style="background:#C77700"></i>Watch</span>
+                <span class="v"><i style="background:#DC2B3E"></i>Leaking</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- screen detail drawer -->
+        <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+          <div sc-camel-on-click="{{ closeSel }}" class="scrim">
+            <div sc-camel-on-click="{{ stop }}" class="drawer">
+              <div class="drawer-head">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <span class="pill" style="background:var(--surface-3);color:var(--fg-2);">{{ sel.type }}</span>
+                  <h2 style="margin:0;font-size:19px;font-weight:800;letter-spacing:-0.03em;">{{ sel.name }}</h2>
+                </div>
+                <div sc-camel-on-click="{{ closeSel }}" class="close-btn"><i data-lucide="x" width="17" height="17" stroke-width="2.2"></i></div>
+              </div>
+              <div class="drawer-body">
+                <div style="display:flex;gap:18px;margin-bottom:20px;">
+                  <div class="preview-frame">
+                    <div class="preview-plate">
+                      <sc-for list="{{ sel.blocks }}" as="b" hint-placeholder-count="5"><div style="{{ b.style }}"></div></sc-for>
+                      <div style="{{ sel.heatStyle }}"></div>
+                    </div>
+                    <div sc-camel-on-click="{{ toggleHeat }}" class="preview-toggle">
+                      <i data-lucide="flame" width="13" height="13" stroke-width="2.2"></i>Toggle heatmap
+                    </div>
+                  </div>
+                  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:11px;">
+                    <div class="mini-stat"><div class="v num">{{ sel.hits }}</div><div class="l">Hits this week</div></div>
+                    <div class="mini-stat"><div class="v num" style="color:{{ sel.dropC }}">{{ sel.drop }}</div><div class="l">Left after this screen</div></div>
+                    <div class="mini-stat"><div class="v num">{{ sel.power }}</div><div class="l">Power users here</div></div>
+                    <div class="mini-stat"><div class="v num">{{ sel.convos }}</div><div class="l">Conversations tied here</div></div>
+                  </div>
+                </div>
+
+                <sc-if value="{{ selHasAgents }}" hint-placeholder-val="{{ false }}">
+                  <div class="panel" style="margin-bottom:18px;">
+                    <div class="panel-title"><i data-lucide="ear" width="15" height="15" stroke-width="2.2"></i>Agents listening here</div>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      <sc-for list="{{ selAgents }}" as="a" hint-placeholder-count="2">
+                        <div style="display:flex;align-items:center;gap:11px;">
+                          <div style="width:31px;height:31px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);background:{{ a.color }}"><i data-lucide="{{ a.icon }}" width="15" height="15" stroke-width="2"></i></div>
+                          <span style="font-size:13.5px;font-weight:700;flex:1;letter-spacing:-0.015em;">{{ a.name }}</span>
+                          <span class="pill" style="color:var(--ok);background:var(--ok-bg);"><span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span>Collecting</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div class="panel-title" style="margin:0 0 12px;"><i data-lucide="quote" width="15" height="15" stroke-width="2.2"></i>What users are saying here</div>
+                <div style="display:flex;flex-direction:column;gap:11px;">
+                  <sc-for list="{{ selConvos }}" as="c" hint-placeholder-count="3">
+                    <div class="quote-card">
+                      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                        <div class="avatar-c" style="width:29px;height:29px;font-size:10.5px;background:{{ c.av }}">{{ c.ini }}</div>
+                        <span style="font-size:13px;font-weight:700;flex:1;letter-spacing:-0.015em;">{{ c.name }}</span>
+                        <span class="pill" style="color:{{ c.tc }};background:{{ c.tb }}">{{ c.tag }}</span>
+                      </div>
+                      <p>{{ c.quote }}</p>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <!-- ─────────────────────────── agents ─────────────────────────── -->
+      <sc-if value="{{ isAgents }}" hint-placeholder-val="{{ true }}">
+        <div class="page">
+          <div class="page-head rise">
+            <div>
+              <div class="eyebrow" style="margin-bottom:9px;">Automation</div>
+              <h1 class="h1">Agents</h1>
+              <p class="sub">Emails that fire off product events. Polls every 10 minutes, replies land in your inbox.</p>
+            </div>
+            <div class="page-head-actions">
+              <div sc-camel-on-click="{{ openManual }}" class="btn btn-ghost"><i data-lucide="plus" width="16" height="16" stroke-width="2.4"></i>Build manually</div>
+              <div sc-camel-on-click="{{ openCopilot }}" class="btn btn-dark"><i data-lucide="bot" width="17" height="17" stroke-width="2"></i>Build with copilot</div>
+            </div>
+          </div>
+
+          <div class="agent-hero rise" style="animation-delay:.05s;">
+            <div style="flex:1;min-width:180px;">
+              <div class="eyebrow hero-l">Agents</div>
+              <div class="hero-v num">{{ total }}</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:600;color:var(--fg-3);margin-top:14px;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(14,159,110,0.15);"></span>{{ runningCount }} running</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--fg-5);"></span>{{ pausedCount }} paused</span>
+              </div>
+            </div>
+            <div style="flex:1.4;min-width:240px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;">
+              <div>
+                <div class="eyebrow hero-l">Emails sent</div>
+                <div class="hero-v num">{{ emails }}</div>
+                <div class="pill" style="color:var(--ok);background:var(--ok-bg);margin-top:14px;"><i data-lucide="trending-up" width="13" height="13" stroke-width="2.6"></i>+12% this week</div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:5px;height:62px;padding-top:4px;flex-shrink:0;">
+                <sc-for list="{{ weekSpark }}" as="s" hint-placeholder-count="7"><div style="{{ s.style }}"></div></sc-for>
+              </div>
+            </div>
+            <div style="flex:1;min-width:180px;">
+              <div class="eyebrow hero-l">Avg open rate</div>
+              <div class="hero-v num">{{ avgOpen }}</div>
+              <div style="font-size:12.5px;color:var(--fg-4);font-weight:600;margin-top:14px;">of delivered emails</div>
+            </div>
+          </div>
+
+          <sc-if value="{{ hasRunning }}" hint-placeholder-val="{{ false }}">
+            <div class="section-rule">
+              <span class="dot" style="background:var(--ok);box-shadow:0 0 0 3px rgba(14,159,110,0.16);"></span>
+              <span class="name">Running</span>
+              <span class="count num" style="color:var(--ok);background:var(--ok-bg);">{{ runningCount }}</span>
+              <span class="line"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:30px;">
+              <sc-for list="{{ running }}" as="a" hint-placeholder-count="1">
+                <div class="agent-row">
+                  <div class="accent" style="background:{{ a.accent }}"></div>
+                  <div class="agent-icon" style="background:{{ a.iconBg }};color:{{ a.color }}"><i data-lucide="{{ a.icon }}" width="20" height="20" stroke-width="2"></i></div>
+                  <div style="flex:1;min-width:250px;">
+                    <sc-if value="{{ a.hasTags }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><sc-for list="{{ a.tags }}" as="t" hint-placeholder-count="1"><span style="{{ t.style }}">{{ t.l }}</span></sc-for></div></sc-if>
+                    <div class="agent-name">{{ a.name }}</div>
+                    <div class="agent-meta">
+                      <sc-if value="{{ a.noTrigger }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-style:italic;color:var(--fg-5);font-weight:500;">No trigger — edit to add one</span></sc-if>
+                      <sc-if value="{{ a.trigger }}" hint-placeholder-val="{{ true }}"><span class="trigger-tag"><i data-lucide="zap" width="11" height="11" stroke-width="2.6" style="color:{{ a.accent }}"></i><span style="{{ a.trigStyle }}">{{ a.trigger }}</span></span></sc-if>
+                      <sc-if value="{{ a.lastRun }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--fg-5);font-weight:500;">last run {{ a.lastRun }}</span></sc-if>
+                    </div>
+                  </div>
+                  <div class="agent-stats">
+                    <div class="spark-wrap">
+                      <div class="spark"><sc-for list="{{ a.spark }}" as="s" hint-placeholder-count="6"><div style="{{ s.style }}"></div></sc-for></div>
+                      <span class="micro-l">Activity</span>
+                    </div>
+                    <sc-for list="{{ a.metrics }}" as="m" hint-placeholder-count="3"><div class="stat-col"><div class="v num">{{ m.v }}</div><div class="l">{{ m.l }}</div></div></sc-for>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                      <div style="{{ a.ring.style }}"><div class="ring-inner num">{{ a.ring.label }}</div></div>
+                      <span class="micro-l">Open</span>
+                    </div>
+                    <div class="row-actions">
+                      <div class="edit-btn"><i data-lucide="pen-line" width="15" height="15" stroke-width="2"></i></div>
+                      <div sc-camel-on-click="{{ a.onToggle }}" style="{{ a.toggleStyle }}"><div style="{{ a.knobStyle }}"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasReview }}" hint-placeholder-val="{{ true }}">
+            <div class="section-rule">
+              <span class="dot" style="background:var(--brand);box-shadow:0 0 0 3px rgba(44,88,246,0.16);"></span>
+              <span class="name">Ready to review</span>
+              <span class="count num" style="color:var(--brand);background:var(--brand-50);">{{ reviewCount }}</span>
+              <span class="line"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:30px;">
+              <sc-for list="{{ review }}" as="a" hint-placeholder-count="3">
+                <div class="agent-row">
+                  <div class="accent" style="background:{{ a.accent }}"></div>
+                  <div class="agent-icon" style="background:{{ a.iconBg }};color:{{ a.color }}"><i data-lucide="{{ a.icon }}" width="20" height="20" stroke-width="2"></i></div>
+                  <div style="flex:1;min-width:250px;">
+                    <sc-if value="{{ a.hasTags }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><sc-for list="{{ a.tags }}" as="t" hint-placeholder-count="1"><span style="{{ t.style }}">{{ t.l }}</span></sc-for></div></sc-if>
+                    <div class="agent-name">{{ a.name }}</div>
+                    <div class="agent-meta">
+                      <sc-if value="{{ a.noTrigger }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-style:italic;color:var(--fg-5);font-weight:500;">No trigger — edit to add one</span></sc-if>
+                      <sc-if value="{{ a.trigger }}" hint-placeholder-val="{{ true }}"><span class="trigger-tag"><i data-lucide="zap" width="11" height="11" stroke-width="2.6" style="color:{{ a.accent }}"></i><span style="{{ a.trigStyle }}">{{ a.trigger }}</span></span></sc-if>
+                      <sc-if value="{{ a.lastRun }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--fg-5);font-weight:500;">last run {{ a.lastRun }}</span></sc-if>
+                    </div>
+                  </div>
+                  <div class="agent-stats">
+                    <div class="spark-wrap">
+                      <div class="spark"><sc-for list="{{ a.spark }}" as="s" hint-placeholder-count="6"><div style="{{ s.style }}"></div></sc-for></div>
+                      <span class="micro-l">Activity</span>
+                    </div>
+                    <sc-for list="{{ a.metrics }}" as="m" hint-placeholder-count="3"><div class="stat-col"><div class="v num">{{ m.v }}</div><div class="l">{{ m.l }}</div></div></sc-for>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                      <div style="{{ a.ring.style }}"><div class="ring-inner num">{{ a.ring.label }}</div></div>
+                      <span class="micro-l">Open</span>
+                    </div>
+                    <div class="row-actions">
+                      <div class="edit-btn"><i data-lucide="pen-line" width="15" height="15" stroke-width="2"></i></div>
+                      <div sc-camel-on-click="{{ a.onToggle }}" style="{{ a.toggleStyle }}"><div style="{{ a.knobStyle }}"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasPaused }}" hint-placeholder-val="{{ true }}">
+            <div class="section-rule">
+              <span class="dot" style="background:var(--fg-5);"></span>
+              <span class="name">Paused</span>
+              <span class="count num" style="color:var(--fg-3);background:var(--surface-3);">{{ pausedCount }}</span>
+              <span class="line"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <sc-for list="{{ paused }}" as="a" hint-placeholder-count="5">
+                <div class="agent-row">
+                  <div class="accent" style="background:{{ a.accent }}"></div>
+                  <div class="agent-icon" style="background:{{ a.iconBg }};color:{{ a.color }}"><i data-lucide="{{ a.icon }}" width="20" height="20" stroke-width="2"></i></div>
+                  <div style="flex:1;min-width:250px;">
+                    <sc-if value="{{ a.hasTags }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;"><sc-for list="{{ a.tags }}" as="t" hint-placeholder-count="1"><span style="{{ t.style }}">{{ t.l }}</span></sc-for></div></sc-if>
+                    <div class="agent-name">{{ a.name }}</div>
+                    <div class="agent-meta">
+                      <sc-if value="{{ a.noTrigger }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-style:italic;color:var(--fg-5);font-weight:500;">No trigger — edit to add one</span></sc-if>
+                      <sc-if value="{{ a.trigger }}" hint-placeholder-val="{{ true }}"><span class="trigger-tag"><i data-lucide="zap" width="11" height="11" stroke-width="2.6" style="color:{{ a.accent }}"></i><span style="{{ a.trigStyle }}">{{ a.trigger }}</span></span></sc-if>
+                      <sc-if value="{{ a.lastRun }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--fg-5);font-weight:500;">last run {{ a.lastRun }}</span></sc-if>
+                    </div>
+                  </div>
+                  <div class="agent-stats">
+                    <div class="spark-wrap">
+                      <div class="spark"><sc-for list="{{ a.spark }}" as="s" hint-placeholder-count="6"><div style="{{ s.style }}"></div></sc-for></div>
+                      <span class="micro-l">Activity</span>
+                    </div>
+                    <sc-for list="{{ a.metrics }}" as="m" hint-placeholder-count="3"><div class="stat-col"><div class="v num">{{ m.v }}</div><div class="l">{{ m.l }}</div></div></sc-for>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                      <div style="{{ a.ring.style }}"><div class="ring-inner num">{{ a.ring.label }}</div></div>
+                      <span class="micro-l">Open</span>
+                    </div>
+                    <div class="row-actions">
+                      <div class="edit-btn"><i data-lucide="pen-line" width="15" height="15" stroke-width="2"></i></div>
+                      <div sc-camel-on-click="{{ a.onToggle }}" style="{{ a.toggleStyle }}"><div style="{{ a.knobStyle }}"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ─────────────────────── notifications ─────────────────────── -->
+      <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ true }}">
+        <div class="page">
+          <div class="page-head rise">
+            <div>
+              <div class="eyebrow" style="margin-bottom:9px;">Delivery</div>
+              <h1 class="h1">Notifications</h1>
+              <p class="sub">In-app notifications fired when something happens in Minro.</p>
+            </div>
+            <div class="page-head-actions">
+              <div class="seg">
+                <div sc-camel-on-click="{{ setLayoutA }}" class="{{ tabACls }}">Layout A</div>
+                <div sc-camel-on-click="{{ setLayoutB }}" class="{{ tabBCls }}">Layout B</div>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ layoutA }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+              <sc-for list="{{ notifStats }}" as="n" hint-placeholder-count="4">
+                <div class="kpi rise" style="{{ n.riseStyle }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                    <div class="kpi-icon"><i data-lucide="{{ n.icon }}" width="17" height="17" stroke-width="2"></i></div>
+                    <span class="pill num" style="color:{{ n.dc }};background:{{ n.db }};">{{ n.delta }}</span>
+                  </div>
+                  <div class="kpi-v num">{{ n.v }}</div>
+                  <div class="kpi-l">{{ n.l }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;">
+              <section class="chart-card rise" style="animation-delay:.1s;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+                  <span class="card-title">Sends by time of day</span>
+                  <span class="pill" style="color:var(--brand);background:var(--brand-50);"><i data-lucide="trending-up" width="12" height="12" stroke-width="2.6"></i>Peak 2–4pm</span>
+                </div>
+                <div class="chart-body">
+                  <sc-for list="{{ hourly }}" as="h" hint-placeholder-count="12">
+                    <div class="bar-col" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end;">
+                      <div class="bar" style="{{ h.bar }}"></div>
+                      <span class="num" style="font-size:10.5px;color:var(--fg-5);font-weight:700;">{{ h.h }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </section>
+              <section class="chart-card rise" style="animation-delay:.14s;">
+                <div class="card-title" style="margin-bottom:6px;">By notification type</div>
+                <sc-for list="{{ notifTypes }}" as="t" hint-placeholder-count="5">
+                  <div class="type-row">
+                    <div class="type-icon" style="background:{{ t.color }}"><i data-lucide="{{ t.icon }}" width="15" height="15" stroke-width="2"></i></div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;">{{ t.name }}</div>
+                      <div class="num" style="font-size:11.5px;color:var(--fg-4);font-weight:600;margin-top:2px;">{{ t.sent }} sent</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0;">
+                      <div class="num" style="font-size:14.5px;font-weight:800;letter-spacing:-0.03em;">{{ t.open }}</div>
+                      <div style="font-size:10.5px;color:var(--fg-5);font-weight:600;margin-top:2px;">open rate</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </section>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ layoutB }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-bottom:16px;">
+              <section class="dark-panel rise">
+                <div>
+                  <div style="font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.55);letter-spacing:0.01em;">Notifications sent this week</div>
+                  <div class="num" style="font-size:52px;font-weight:800;letter-spacing:-0.05em;margin-top:8px;line-height:1;">24,918</div>
+                  <div class="pill" style="color:#7FE0A6;background:rgba(127,224,166,0.14);margin-top:14px;padding:5px 11px;"><i data-lucide="trending-up" width="13" height="13" stroke-width="2.6"></i>+12% vs last week</div>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:5px;height:78px;margin-top:26px;">
+                  <sc-for list="{{ hourly }}" as="h" hint-placeholder-count="12">
+                    <div class="bar" style="{{ h.barDark }}"></div>
+                  </sc-for>
+                </div>
+              </section>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <sc-for list="{{ notifStats }}" as="n" hint-placeholder-count="4">
+                  <div class="kpi rise" style="display:flex;flex-direction:column;justify-content:space-between;{{ n.riseDelay }}">
+                    <div class="kpi-icon"><i data-lucide="{{ n.icon }}" width="17" height="17" stroke-width="2"></i></div>
+                    <div style="margin-top:16px;">
+                      <div class="num" style="font-size:24px;font-weight:800;letter-spacing:-0.04em;">{{ n.v }}</div>
+                      <div style="font-size:12px;color:var(--fg-4);font-weight:600;margin-top:3px;">{{ n.l }}</div>
+                      <div class="num" style="font-size:11.5px;font-weight:700;color:{{ n.dc }};margin-top:7px;">{{ n.delta }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <section class="chart-card rise" style="animation-delay:.12s;">
+              <div class="card-title" style="margin-bottom:4px;">Performance by notification type</div>
+              <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);">
+                <span class="eyebrow">Type</span><span class="eyebrow">Sent</span><span class="eyebrow">Open</span><span class="eyebrow">Open rate</span>
+              </div>
+              <sc-for list="{{ notifTypes }}" as="t" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.6fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line-3);">
+                  <div style="display:flex;align-items:center;gap:11px;">
+                    <div class="type-icon" style="width:30px;height:30px;border-radius:8px;background:{{ t.color }}"><i data-lucide="{{ t.icon }}" width="14" height="14" stroke-width="2"></i></div>
+                    <span style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;">{{ t.name }}</span>
+                  </div>
+                  <span class="num" style="font-size:13.5px;font-weight:600;color:var(--fg-2);">{{ t.sent }}</span>
+                  <span class="num" style="font-size:13.5px;font-weight:600;color:var(--fg-2);">{{ t.opened }}</span>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="flex:1;height:6px;border-radius:20px;background:var(--surface-3);overflow:hidden;"><div style="{{ t.barStyle }}"></div></div>
+                    <span class="num" style="font-size:13px;font-weight:800;width:38px;letter-spacing:-0.02em;">{{ t.open }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </section>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ─────────────────────────── inbox ─────────────────────────── -->
+      <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ true }}">
+        <div style="height:100%;display:flex;flex-direction:column;">
+          <div style="padding:30px 36px 0;">
+            <div class="page-head" style="margin-bottom:14px;">
+              <div>
+                <div class="eyebrow" style="margin-bottom:9px;">Conversations</div>
+                <h1 class="h1">Inbox</h1>
+                <p class="sub">Emails your agents sent, and the replies that need you.</p>
+              </div>
+              <div class="page-head-actions">
+                <div class="btn btn-ghost"><i data-lucide="pen-line" width="16" height="16" stroke-width="2.2"></i>Compose</div>
+              </div>
+            </div>
+            <div class="tabs">
+              <sc-for list="{{ inboxTabs }}" as="t" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ t.onClick }}" class="{{ t.cls }}">{{ t.label }}<sc-if value="{{ t.badge }}" hint-placeholder-val="{{ true }}"><span class="badge num" style="min-width:19px;height:19px;">{{ t.badge }}</span></sc-if></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="flex:1;min-height:0;display:flex;padding:16px 36px 30px;">
+            <div class="inbox-split">
+              <div class="inbox-list">
+                <sc-for list="{{ inboxRows }}" as="m" hint-placeholder-count="6">
+                  <div sc-camel-on-click="{{ m.onClick }}" class="{{ m.rowCls }}">
+                    <div class="avatar-c" style="width:37px;height:37px;font-size:12px;background:{{ m.av }}">{{ m.ini }}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="font-size:13.5px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-0.015em;">{{ m.who }}</span>
+                        <span class="num" style="font-size:11px;color:var(--fg-5);font-weight:600;flex-shrink:0;">{{ m.time }}</span>
+                      </div>
+                      <div style="font-size:12.5px;font-weight:600;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg-2);">{{ m.subject }}</div>
+                      <div style="font-size:12px;color:var(--fg-4);font-weight:500;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ m.preview }}</div>
+                      <span class="pill" style="margin-top:8px;font-size:10.5px;color:{{ m.sc }};background:{{ m.sb }}">{{ m.status }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div class="inbox-pane">
+                <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line-2);">
+                    <div style="min-width:0;">
+                      <div style="font-size:16px;font-weight:700;letter-spacing:-0.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ openView.subject }}</div>
+                      <div style="display:flex;align-items:center;gap:9px;margin-top:9px;flex-wrap:wrap;">
+                        <div class="avatar-c" style="width:24px;height:24px;font-size:10px;background:{{ openView.av }}">{{ openView.ini }}</div>
+                        <span style="font-size:13px;font-weight:700;letter-spacing:-0.015em;">{{ openView.who }}</span>
+                        <span class="pill" style="color:{{ openView.sc }};background:{{ openView.sb }}">{{ openView.status }}</span>
+                        <span style="font-size:12px;color:var(--fg-4);font-weight:600;">via {{ openView.agent }}</span>
+                      </div>
+                    </div>
+                    <div sc-camel-on-click="{{ resolveOpen }}" class="btn btn-ghost btn-sm"><i data-lucide="check" width="15" height="15" stroke-width="2.6"></i>Mark done</div>
+                  </div>
+
+                  <div class="thread-scroll">
+                    <sc-for list="{{ openView.msgs }}" as="mm" hint-placeholder-count="2">
+                      <div style="{{ mm.wrap }}">
+                        <div style="{{ mm.col }}">
+                          <div style="{{ mm.meta }}">{{ mm.name }} · {{ mm.time }}</div>
+                          <div style="{{ mm.bubble }}">{{ mm.body }}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div class="composer">
+                    <textarea value="{{ draft }}" sc-camel-on-change="{{ onDraft }}" placeholder="Write a reply…"></textarea>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px;">
+                      <span style="font-size:12px;color:var(--fg-4);font-weight:600;display:flex;align-items:center;gap:7px;"><i data-lucide="sparkles" width="14" height="14" stroke-width="2"></i>Sending as {{ openView.agent }}</span>
+                      <div sc-camel-on-click="{{ sendReply }}" class="btn btn-brand btn-sm"><i data-lucide="send-horizontal" width="15" height="15" stroke-width="2.2"></i>Send reply</div>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+                  <div class="empty">
+                    <div class="empty-mark" style="color:var(--ok);background:var(--ok-bg);"><i data-lucide="check-check" width="26" height="26" stroke-width="2"></i></div>
+                    <div class="empty-t">You're all caught up</div>
+                    <div class="empty-d">No conversations in this view.</div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ────────────────────────── follow ups ────────────────────────── -->
+      <sc-if value="{{ isFollowups }}" hint-placeholder-val="{{ true }}">
+        <div class="page narrow">
+          <div class="page-head rise">
+            <div>
+              <div class="eyebrow" style="margin-bottom:9px;">Your queue</div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <h1 class="h1">Follow ups</h1>
+                <sc-if value="{{ followCount }}" hint-placeholder-val="{{ true }}"><span class="num" style="min-width:26px;height:26px;padding:0 9px;border-radius:20px;background:var(--brand-50);color:var(--brand);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">{{ followCount }}</span></sc-if>
+              </div>
+              <p class="sub">Replies waiting on you across every agent. Clear them here or open the full thread in Inbox.</p>
+            </div>
+          </div>
+
+          <sc-if value="{{ hasFollow }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ followRows }}" as="f" hint-placeholder-count="4">
+                <div class="follow-card rise" style="{{ f.riseStyle }}">
+                  <div class="avatar-c" style="width:42px;height:42px;font-size:13px;background:{{ f.av }}">{{ f.ini }}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                      <span style="font-size:14.5px;font-weight:700;letter-spacing:-0.02em;">{{ f.who }}</span>
+                      <span class="pill" style="color:{{ f.sc }};background:{{ f.sb }}">{{ f.status }}</span>
+                      <span style="font-size:11.5px;color:var(--fg-4);font-weight:600;">via {{ f.agent }} · {{ f.time }}</span>
+                    </div>
+                    <div style="font-size:13.5px;font-weight:600;margin-top:6px;color:var(--fg-2);">{{ f.subject }}</div>
+                    <div style="font-size:13px;color:var(--fg-3);font-weight:500;line-height:1.55;margin-top:4px;">{{ f.preview }}</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+                    <div sc-camel-on-click="{{ f.onOpen }}" class="btn btn-brand btn-sm"><i data-lucide="reply" width="15" height="15" stroke-width="2.2"></i>Reply</div>
+                    <div sc-camel-on-click="{{ f.onDone }}" class="btn btn-ghost btn-sm"><i data-lucide="check" width="15" height="15" stroke-width="2.2"></i>Done</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noFollow }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding:60px 40px;">
+              <div class="empty">
+                <div class="empty-mark" style="color:var(--ok);background:var(--ok-bg);"><i data-lucide="check-check" width="28" height="28" stroke-width="2"></i></div>
+                <div class="empty-t">All caught up</div>
+                <div class="empty-d">No follow-ups need your reply right now.</div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ─────────────────────────── stub ─────────────────────────── -->
+      <sc-if value="{{ isStub }}" hint-placeholder-val="{{ true }}">
+        <div style="height:100%;display:flex;align-items:center;justify-content:center;padding:40px;">
+          <div class="card rise" style="padding:24px 48px;box-shadow:var(--sh-2);min-width:420px;">
+            <div class="empty">
+              <div class="empty-mark" style="color:var(--brand);background:var(--brand-50);"><i data-lucide="{{ stubIcon }}" width="26" height="26" stroke-width="2"></i></div>
+              <div class="empty-t">{{ stubLabel }}</div>
+              <div class="empty-d">This screen isn't part of this design round — the rest of the product lives here.</div>
+              <div sc-camel-on-click="{{ goHome }}" class="btn btn-ghost btn-sm" style="margin-top:6px;"><i data-lucide="arrow-left" width="15" height="15" stroke-width="2.2"></i>Back to product map</div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════ modals ══════════════════════════ -->
+  <sc-if value="{{ anyModal }}" hint-placeholder-val="{{ false }}">
+    <div sc-camel-on-click="{{ closeModal }}" class="modal-scrim">
+
+      <sc-if value="{{ showCopilot }}" hint-placeholder-val="{{ false }}">
+        <div sc-camel-on-click="{{ stop }}" class="modal" style="width:940px;max-width:100%;height:620px;max-height:90vh;">
+          <div class="modal-head">
+            <div class="modal-mark"><i data-lucide="bot" width="19" height="19" stroke-width="2"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:15.5px;font-weight:700;letter-spacing:-0.02em;">Build with copilot</div>
+              <div style="font-size:12.5px;color:var(--fg-4);font-weight:500;margin-top:2px;">Describe an agent, I check it against your data</div>
+            </div>
+            <div sc-camel-on-click="{{ closeModal }}" class="close-btn" style="border-color:transparent;background:transparent;"><i data-lucide="x" width="18" height="18" stroke-width="2"></i></div>
+          </div>
+          <div style="flex:1;min-height:0;display:flex;">
+            <div style="flex:1;min-width:0;border-right:1px solid var(--line-2);display:flex;flex-direction:column;">
+              <div style="flex:1;overflow-y:auto;padding:20px 22px;">
+                <div class="note note-amber">I build agents with you. Tell me what you want to happen and I'll compile it, then check it against your real data before anything goes live. Each step takes about 20–30 seconds because I'm replaying your actual events and customers.</div>
+                <div class="label" style="margin:22px 0 10px;">Try</div>
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  <sc-for list="{{ cpChips }}" as="c" hint-placeholder-count="3">
+                    <div sc-camel-on-click="{{ c.onClick }}" class="suggest">{{ c.text }}</div>
+                  </sc-for>
+                </div>
+                <div style="margin-top:18px;">
+                  <sc-for list="{{ cpMsgs }}" as="m" hint-placeholder-count="0">
+                    <div style="{{ m.wrap }}"><div style="{{ m.bubble }}">{{ m.body }}</div></div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--line-2);padding:14px 18px;display:flex;gap:10px;align-items:flex-end;background:var(--surface-2);">
+                <textarea value="{{ cpInput }}" sc-camel-on-change="{{ onCpInput }}" placeholder="Describe the agent you want…" class="field" style="flex:1;height:46px;"></textarea>
+                <div sc-camel-on-click="{{ cpSend }}" class="btn btn-dark" style="width:46px;height:46px;padding:0;flex-shrink:0;border-radius:var(--r-md);"><i data-lucide="arrow-up" width="18" height="18" stroke-width="2.4"></i></div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:0;background:var(--surface-3);display:flex;flex-direction:column;">
+              <sc-if value="{{ cpHasPreview }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:22px;overflow-y:auto;flex:1;">
+                  <div class="label">Draft agent</div>
+                  <div class="card" style="padding:20px;box-shadow:var(--sh-2);">
+                    <div style="font-size:17px;font-weight:800;letter-spacing:-0.025em;">{{ cpPreview.name }}</div>
+                    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+                      <div>
+                        <div class="label" style="margin-bottom:5px;">Trigger</div>
+                        <div style="font-family:var(--mono);font-size:12.5px;color:var(--brand-600);background:var(--brand-50);border:1px solid var(--brand-100);display:inline-block;padding:4px 10px;border-radius:var(--r-xs);">{{ cpPreview.trigger }}</div>
+                      </div>
+                      <div>
+                        <div class="label" style="margin-bottom:5px;">Email subject</div>
+                        <div style="font-size:13.5px;font-weight:600;color:var(--fg);">{{ cpPreview.subject }}</div>
+                      </div>
+                      <div class="note note-ok"><i data-lucide="circle-check" width="16" height="16" stroke-width="2.2"></i><span>Checked against your data · {{ cpPreview.audience }}</span></div>
+                    </div>
+                  </div>
+                  <div sc-camel-on-click="{{ cpCreate }}" class="btn btn-brand" style="margin-top:16px;width:100%;"><i data-lucide="plus" width="16" height="16" stroke-width="2.4"></i>Create agent</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noCpPreview }}" hint-placeholder-val="{{ true }}">
+                <div class="empty">
+                  <div class="empty-mark" style="color:var(--fg-4);background:rgba(14,22,45,0.04);"><i data-lucide="wand-sparkles" width="24" height="24" stroke-width="1.9"></i></div>
+                  <div class="empty-d">The agent takes shape here as we talk.</div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showManual }}" hint-placeholder-val="{{ false }}">
+        <div sc-camel-on-click="{{ stop }}" class="modal" style="width:680px;max-width:100%;max-height:90vh;">
+          <div class="modal-head">
+            <div class="modal-mark"><i data-lucide="zap" width="18" height="18" stroke-width="2"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:15.5px;font-weight:700;letter-spacing:-0.02em;">New agent</div>
+              <div style="font-size:12.5px;color:var(--fg-4);font-weight:500;margin-top:2px;">Fires automatically when a product event matches</div>
+            </div>
+            <div sc-camel-on-click="{{ closeModal }}" class="close-btn" style="border-color:transparent;background:transparent;"><i data-lucide="x" width="18" height="18" stroke-width="2"></i></div>
+          </div>
+
+          <div style="flex:1;overflow-y:auto;padding:22px 24px;">
+            <div class="label">Agent name</div>
+            <input value="{{ mName }}" sc-camel-on-change="{{ onMName }}" placeholder="e.g. Onboarding complete" class="field" style="font-size:14px;padding:12px 14px;margin-bottom:20px;">
+
+            <div style="display:flex;margin-bottom:22px;">
+              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><div class="{{ s.cls }}">{{ s.label }}</div></sc-for>
+            </div>
+
+            <sc-if value="{{ stepTrigger }}" hint-placeholder-val="{{ true }}">
+              <div class="label">Trigger</div>
+              <div class="seg" style="flex-wrap:wrap;gap:4px;margin-bottom:16px;">
+                <sc-for list="{{ triggerTypes }}" as="t" hint-placeholder-count="5"><div sc-camel-on-click="{{ t.onClick }}" class="{{ t.cls }}">{{ t.label }}</div></sc-for>
+              </div>
+              <div style="display:flex;gap:10px;align-items:stretch;margin-bottom:18px;">
+                <textarea value="{{ mDesc }}" sc-camel-on-change="{{ onMDesc }}" placeholder="Describe when this should fire, e.g. 'when a user completes onboarding'" class="field" style="flex:1;height:82px;"></textarea>
+                <div class="btn btn-ghost" style="width:100px;height:82px;flex-direction:column;gap:6px;flex-shrink:0;font-size:12px;color:var(--fg-2);"><i data-lucide="wand-sparkles" width="18" height="18" stroke-width="2"></i>Generate</div>
+              </div>
+              <div style="font-size:13px;font-weight:600;color:var(--fg-2);margin-bottom:8px;">Fetch events from (optional)</div>
+              <input type="date" value="{{ mDate }}" sc-camel-on-change="{{ onMDate }}" class="field" style="width:auto;margin-bottom:8px;">
+              <p style="margin:0 0 20px;font-size:12px;line-height:1.6;color:var(--fg-4);font-weight:500;">Leave blank to start from now. Set a past date to backfill — the agent works through matching events from that date in daily batches, then resumes the normal rolling window.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line-2);">
+                <span class="eyebrow">Only fire if</span>
+                <span style="font-size:13px;font-weight:700;color:var(--brand);cursor:pointer;">+ Add condition</span>
+              </div>
+              <p style="margin:8px 0 0;font-size:12.5px;color:var(--fg-4);font-weight:500;">No conditions — fires for every matched customer (subject to cooldown and cap).</p>
+            </sc-if>
+
+            <sc-if value="{{ stepMessage }}" hint-placeholder-val="{{ false }}">
+              <div class="label">Subject</div>
+              <input value="{{ mSubject }}" sc-camel-on-change="{{ onMSubject }}" placeholder="e.g. Welcome to Minro 👋" class="field" style="font-size:14px;padding:12px 14px;margin-bottom:20px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="label">Body</span>
+                <span style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--fg-2);cursor:pointer;margin-bottom:8px;"><i data-lucide="wand-sparkles" width="14" height="14" stroke-width="2"></i>Generate</span>
+              </div>
+              <textarea value="{{ mBody }}" sc-camel-on-change="{{ onMBody }}" placeholder="Write the email, or use variables like {first_name}…" class="field" style="height:184px;"></textarea>
+            </sc-if>
+
+            <sc-if value="{{ stepDelivery }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div><div class="label">Send from</div><input placeholder="Kada from Minro &lt;kada@minro.com&gt;" class="field" style="font-size:14px;padding:12px 14px;"></div>
+                <div style="display:flex;gap:14px;">
+                  <div style="flex:1;"><div class="label">Daily cap</div><input value="200" class="field" style="font-size:14px;padding:12px 14px;"></div>
+                  <div style="flex:1;"><div class="label">Cooldown</div><input value="7 days per customer" class="field" style="font-size:14px;padding:12px 14px;"></div>
+                </div>
+                <div class="note note-brand"><i data-lucide="inbox" width="17" height="17" stroke-width="2"></i><span>Replies route to your Inbox so you can respond or let the agent handle them.</span></div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div class="modal-foot">
+            <span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--fg-4);"><i data-lucide="shield-check" width="15" height="15" stroke-width="2.2"></i>Run checks</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <sc-if value="{{ mNotFirst }}" hint-placeholder-val="{{ false }}"><div sc-camel-on-click="{{ mBack }}" class="btn" style="color:var(--fg-3);">← Back</div></sc-if>
+              <div sc-camel-on-click="{{ closeModal }}" class="btn" style="color:var(--fg-3);">Cancel</div>
+              <sc-if value="{{ mLast }}" hint-placeholder-val="{{ false }}"><div sc-camel-on-click="{{ mCreate }}" class="btn btn-brand"><i data-lucide="check" width="15" height="15" stroke-width="2.6"></i>Create agent</div></sc-if>
+              <sc-if value="{{ mNotLast }}" hint-placeholder-val="{{ true }}"><div sc-camel-on-click="{{ mNext }}" class="btn btn-dark">Next →</div></sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </sc-if>
+</div>
